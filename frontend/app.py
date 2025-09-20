@@ -1909,7 +1909,7 @@ def llm_prompt(*params):
                 "image":"xoo4foo/zzvllm52:latest",
                 "port":1370,
                 "model":"Qwen/Qwen2.5-1.5B-Instruct",
-                "tensor_parallel_size":2,
+                "tensor_parallel_size":1,
                 "gpu_memory_utilization":0.87,
                 "max_model_len":4096
             }, timeout=60)
@@ -1963,7 +1963,7 @@ def llm_prompt(*params):
                     "image":"xoo4foo/zzvllm52:latest",
                     "port":1370,
                     "model":"Qwen/Qwen2.5-1.5B-Instruct",
-                    "tensor_parallel_size":2,
+                    "tensor_parallel_size":1,
                     "gpu_memory_utilization":0.87,
                     "max_model_len":4096
                 }, timeout=60)
@@ -2323,7 +2323,7 @@ def create_app():
                                 image=gr.Textbox(value="xoo4foo/zzvllm52:latest", label="image", info=f"Dockerhub vLLM image"),
                                                                                 
                                 max_model_len=gr.Slider(1024, 8192, step=1024, value=4096, label="max_model_len", info=f"Model context length. If unspecified, will be automatically derived from the model config."),
-                                tensor_parallel_size=gr.Number(1, 8, value=2, label="tensor_parallel_size", info=f"Number of tensor parallel replicas."),
+                                tensor_parallel_size=gr.Number(1, 8, value=1, label="tensor_parallel_size", info=f"Number of tensor parallel replicas."),
                                 gpu_memory_utilization=gr.Slider(0.2, 0.99, value=0.87, label="gpu_memory_utilization", info=f"The fraction of GPU memory to be used for the model executor, which can range from 0 to 1.")
                             )
                 
@@ -2347,7 +2347,7 @@ def create_app():
                                 port=gr.Slider(1370, 1380, step=1, value=1370, label="port", info=f"Choose a port."),                        
                                 
                                 max_model_len=gr.Slider(1024, 8192, step=1024, value=2048, label="max_model_len", info=f"Model context length. If unspecified, will be automatically derived from the model config."),
-                                tensor_parallel_size=gr.Number(1, 8, value=2, label="tensor_parallel_size", info=f"Number of tensor parallel replicas."),
+                                tensor_parallel_size=gr.Number(1, 8, value=1, label="tensor_parallel_size", info=f"Number of tensor parallel replicas."),
                                 gpu_memory_utilization=gr.Slider(0.2, 0.99, value=0.87, label="gpu_memory_utilization", info=f"The fraction of GPU memory to be used for the model executor, which can range from 0 to 1.")
                             )
                 
@@ -3246,7 +3246,7 @@ if __name__ == "__main__":
             "image":"xoo4foo/zzvllm52:latest",
             "port":1370,
             "model":"Qwen/Qwen2.5-1.5B-Instruct",
-            "tensor_parallel_size":2,
+            "tensor_parallel_size":1,
             "gpu_memory_utilization":0.87,
             "max_model_len":4096
         }, timeout=60)

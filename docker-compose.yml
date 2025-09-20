@@ -163,7 +163,7 @@ services:
       "python", "app.py",
       "--model", "Qwen/Qwen2.5-1.5B-Instruct",
       "--port", "1370",
-      "--tensor-parallel-size", "2",
+      "--tensor-parallel-size", "1",
       "--gpu-memory-utilization", "0.85",
       "--max-model-len", "4096"
     ]
@@ -195,7 +195,7 @@ services:
       "python", "app.py",
       "--model", "Qwen/Qwen2.5-1.5B-Instruct",
       "--port", "1373",
-      "--tensor-parallel-size", "2",
+      "--tensor-parallel-size", "1",
       "--gpu-memory-utilization", "0.73",
       "--max-model-len", "4096"
     ]
